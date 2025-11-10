@@ -6,6 +6,9 @@ from sendgrid.helpers.mail import Mail, Email, To, Content
 import sendgrid
 import os
 import openai
+from dotenv import load_dotenv
+
+load_dotenv()
 
 topics = {
     "Physics": "",
@@ -168,17 +171,23 @@ with gr.Blocks() as demo:
 
             interest = gr.Textbox(label="A natural language description of what you are interested in. We will generate relevancy scores (1-10) and explanations for the papers in the selected topics according to this statement.", info="Press shift-enter or click the button below to update.", lines=7)
             sample_btn = gr.Button("Generate Digest")
-            sample_output = gr.Textbox(label="Results for your configuration.", info="For runtime purposes, this is only done on a small subset of recent papers in the topic you have selected. Papers will not be filtered by relevancy, only sorted on a scale of 1-10.")
+            sample_output = gr.Textbox(
+                label="Results for your configuration.",
+                info="For runtime purposes, this is only done on a small subset of recent papers in the topic you have selected. Papers will not be filtered by relevancy, only sorted on a scale of 1-10.",
+                lines=7,
+                max_lines=50,
+                interactive=False
+            )
         with gr.Column(scale=0.40):
-            with gr.Box():
+            with gr.Group():
                 title = gr.Markdown(
                     """
                     # Email Setup, Optional
                     Send an email to the below address using the configuration on the right. Requires a sendgrid token. These values are not needed to use the right side of this page.
 
                     To create a scheduled job for this, see our [Github Repository](https://github.com/AutoLLM/ArxivDigest)
-                    """,
-                    interactive=False, show_label=False)
+                    """
+                )
                 email = gr.Textbox(label="Email address", type="email", placeholder="")
                 sendgrid_token = gr.Textbox(label="SendGrid API Key", type="password")
                 with gr.Row():
